@@ -1,0 +1,102 @@
+Password match app:- 
+JAVA:- logic(part)
+package com.example.zapp1;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        WindowCompat.enableEdgeToEdge(getWindow());
+        setContentView(R.layout.activity_main);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        EditText firstInput = findViewById(R.id.firstInput);
+        EditText secondInput = findViewById(R.id.secondInput);
+        Button compareButton = findViewById(R.id.compareButton);
+        TextView resultText = findViewById(R.id.resultText);
+
+        compareButton.setOnClickListener(view -> {
+            String first = firstInput.getText().toString();
+            String second = secondInput.getText().toString();
+
+            if (first.equals(second)) {
+                resultText.setText("Same");
+            } else {
+                resultText.setText("Not the same");
+            }
+        });
+    }
+}
+
+xml-part:- GUI 
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <EditText
+        android:id="@+id/firstInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="First text"
+        android:inputType="text"
+        android:layout_margin="24dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/secondInput"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Second text"
+        android:inputType="text"
+        android:layout_marginHorizontal="24dp"
+        app:layout_constraintTop_toBottomOf="@id/firstInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/compareButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Compare"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/secondInput"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/resultText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Result appears here"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/compareButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
