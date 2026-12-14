@@ -1,0 +1,101 @@
+package com.yoru.Calculator;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.util.ArrayList;
+
+public class MainActivity extends AppCompatActivity {
+
+    ArrayList<String> history = new ArrayList<>();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        WindowCompat.enableEdgeToEdge(getWindow());
+        setContentView(R.layout.activity_main);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        EditText n1 = findViewById(R.id.number1);
+        EditText n2 = findViewById(R.id.number2);
+
+        Button addButton = findViewById(R.id.addButton);
+        Button subButton = findViewById(R.id.subButton);
+        Button mulButton = findViewById(R.id.mulButton);
+        Button divButton = findViewById(R.id.divButton);
+        Button historyButton = findViewById(R.id.historyButton);
+        Button clearHistoryButton = findViewById(R.id.clearHistoryButton);
+
+        TextView result = findViewById(R.id.result);
+        TextView historyText = findViewById(R.id.historyText);
+
+        addButton.setOnClickListener(view -> {
+            double a = Double.parseDouble(n1.getText().toString());
+            double b = Double.parseDouble(n2.getText().toString());
+            double r = a + b;
+
+            result.setText(Double.toString(r));
+            history.add(a + " + " + b + " = " + r);
+        });
+
+        subButton.setOnClickListener(view -> {
+            double a = Double.parseDouble(n1.getText().toString());
+            double b = Double.parseDouble(n2.getText().toString());
+            double r = a - b;
+
+            result.setText(Double.toString(r));
+            history.add(a + " - " + b + " = " + r);
+        });
+
+        mulButton.setOnClickListener(view -> {
+            double a = Double.parseDouble(n1.getText().toString());
+            double b = Double.parseDouble(n2.getText().toString());
+            double r = a * b;
+
+            result.setText(Double.toString(r));
+            history.add(a + " * " + b + " = " + r);
+        });
+
+        divButton.setOnClickListener(view -> {
+            double a = Double.parseDouble(n1.getText().toString());
+            double b = Double.parseDouble(n2.getText().toString());
+
+            if (b == 0) {
+                result.setText("Nope");
+            } else {
+                double r = a / b;
+
+                result.setText(Double.toString(r));
+                history.add(a + " / " + b + " = " + r);
+            }
+        });
+
+        historyButton.setOnClickListener(view -> {
+            String text = "";
+
+            for (int i = 0; i < history.size(); i++) {
+                text = text + history.get(i) + "\n";
+            }
+
+            historyText.setText(text);
+        });
+
+        clearHistoryButton.setOnClickListener(view -> {
+            history.clear();
+            historyText.setText("");
+        });
+    }
+}
